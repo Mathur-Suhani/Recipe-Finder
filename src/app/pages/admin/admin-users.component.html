@@ -1,0 +1,82 @@
+<div class="admin-page">
+  <div class="admin-card">
+    <h2 class="title">Manage Users</h2>
+    
+    <div class="panel">
+      
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users">
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <button class="danger" (click)="delete(u)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Modal for Add/Edit User -->
+    <div class="modal-backdrop" *ngIf="showModal">
+      <div class="modal">
+        <h3 style="margin-top:0;">{{ editing ? 'Edit User' : 'Add New User' }}</h3>
+        <form (ngSubmit)="save()">
+          <div class="grid2">
+            <input 
+              type="text" 
+              placeholder="Full Name" 
+              [(ngModel)]="form.name" 
+              name="m_name" 
+              required 
+            />
+            <input 
+              type="email" 
+              placeholder="Email Address" 
+              [(ngModel)]="form.email" 
+              name="m_email" 
+              required 
+            />
+          </div>
+          
+          <div class="password-field" *ngIf="!editing">
+            <input 
+              type="password" 
+              placeholder="Password (minimum 6 characters)" 
+              [(ngModel)]="form.password" 
+              name="m_password" 
+              required 
+              minlength="6"
+            />
+            <small class="hint">Password is required for new users</small>
+          </div>
+          
+          <div class="info-box" *ngIf="editing">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Password cannot be changed while editing. User ID: {{ form.id }}</span>
+          </div>
+          
+          <div class="actions" style="margin-top:20px;">
+            <button type="submit">
+              {{ editing ? 'Update User' : 'Create User' }}
+            </button>
+            <button type="button" (click)="cancel()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

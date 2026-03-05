@@ -1,0 +1,161 @@
+.about-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe5cc 100%);
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  margin-left: 250px;
+}
+
+.about-page {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #d97706;
+  margin-bottom: 2rem;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(217, 119, 6, 0.1);
+}
+
+.intro {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #78350f;
+}
+
+section {
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: 2rem;
+    color: #d97706;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #fb923c;
+    padding-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #78350f;
+    margin-bottom: 1rem;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  background: #fff7ed;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(249, 115, 22, 0.15);
+    border-color: #fb923c;
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    color: #d97706;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #78350f;
+    line-height: 1.6;
+  }
+}
+
+.values {
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #fff7ed;
+      border-left: 4px solid #fb923c;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #78350f;
+
+      strong {
+        color: #d97706;
+      }
+    }
+  }
+}
+
+.contact {
+  text-align: center;
+  background: #fff7ed;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.contact-info {
+  margin-top: 1.5rem;
+
+  p {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    color: #78350f;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .about-page {
+    padding: 2rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

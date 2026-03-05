@@ -1,0 +1,19 @@
+<nav class="sidebar" [class.open]="isOpen">
+  <ul>
+    <!-- Admin Menu -->
+    <ng-container *ngIf="isAdmin">
+      <li><a routerLink="/admin">Dashboard</a></li>
+      <li><a routerLink="/admin/users">Manage Users</a></li>
+      <li><a routerLink="/admin/recipes">Manage Recipes</a></li>
+    </ng-container>
+
+    <!-- User Menu -->
+    <ng-container *ngIf="!isAdmin">
+      <li><a routerLink="/">Home</a></li>
+      <li><a routerLink="/about">About Us</a></li>
+      <li><a routerLink="/fast-food">Fast Food</a></li>
+      <li><a routerLink="/meals">Meals</a></li>
+      <li><a routerLink="/desserts">Desserts</a></li>
+    </ng-container>
+  </ul>
+</nav>

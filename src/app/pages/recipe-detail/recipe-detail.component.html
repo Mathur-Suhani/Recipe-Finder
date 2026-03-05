@@ -1,0 +1,62 @@
+<div class="recipe-container">
+  <div class="content">
+    <div *ngIf="recipe; else noRecipe">
+      <button class="back-btn" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Recipes
+      </button>
+
+      <div class="recipe-header">
+        <h1 class="title">{{ recipe.name }}</h1>
+        <p class="short-desc">{{ recipe.description }}</p>
+      </div>
+
+      <div class="media-row">
+        <div class="main-image">
+          <img [src]="recipe.image" [alt]="recipe.name" (error)="onImgError($event)" />
+        </div>
+
+        <div class="stats-card">
+          <div class="stat-item"><strong>Prep Time:</strong> <span>{{ recipe.prepTime }}</span></div>
+          <div class="stat-item"><strong>Cook Time:</strong> <span>{{ recipe.cookTime }}</span></div>
+          <div class="stat-item"><strong>Additional Time:</strong> <span>{{ recipe.additionalTime }}</span></div>
+          <div class="stat-item"><strong>Total Time:</strong> <span>{{ recipe.totalTime }}</span></div>
+          <div class="stat-item"><strong>Servings:</strong> <span>{{ recipe.servings }}</span></div>
+        </div>
+      </div>
+
+      <section class="info-section ingredients" *ngIf="hasIngredients">
+        <h2>Ingredients</h2>
+        <ul>
+          <li *ngFor="let ingredient of ingredientsList">{{ ingredient }}</li>
+        </ul>
+      </section>
+
+      <section class="info-section directions" *ngIf="hasDirections">
+        <h2>Directions</h2>
+        <ul>
+          <li *ngFor="let direction of directionsList; let i = index">
+            <strong>Step {{ i + 1 }}:</strong> {{ direction }}
+          </li>
+        </ul>
+      </section>
+
+      <section class="info-section" *ngIf="!hasDirections" style="background:#fff3cd; border-color:#ffc107;">
+        <h2 style="color:#856404;">No Directions Available</h2>
+        <p style="color:#856404;">The directions field appears to be empty or not properly formatted.</p>
+      </section>
+    </div>
+
+    <ng-template #noRecipe>
+      <div class="no-recipe">
+        <h2>Recipe not found</h2>
+        <p>Please return to the home page.</p>
+        <button class="view-btn" (click)="goBack()">Go Back</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

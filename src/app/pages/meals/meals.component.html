@@ -1,0 +1,44 @@
+<div class="recipe-container">
+
+  <div class="content">
+    <h2 class="title">Meals</h2>
+
+    <!-- Search + Sort Controls -->
+    <div class="controls">
+      <input
+        type="text"
+        placeholder="Search meals..."
+        [(ngModel)]="searchText"
+        class="search-bar"
+      />
+
+      <select [(ngModel)]="sortOption" class="sort">
+        <option value="">Sort by</option>
+        <option value="name">Name (A–Z)</option>
+        <option value="category">Category</option>
+      </select>
+    </div>
+
+    <!-- Recipe Cards -->
+    <div class="recipe-grid">
+      <div *ngFor="let recipe of filteredRecipes()" class="recipe-card">
+        <button 
+          class="fav-btn" 
+          [class.active]="isFavorite(recipe)"
+          (click)="toggleFav(recipe)" 
+          title="Add to favourites">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+        <img [src]="recipe.image" (error)="onImgError($event)" alt="{{ recipe.name }}" />
+        <h3>{{ recipe.name }}</h3>
+        <p>{{ recipe.description }}</p>
+        <small>Category: {{ recipe.category }}</small>
+        <button class="view-btn" (click)="viewDetails(recipe)">
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

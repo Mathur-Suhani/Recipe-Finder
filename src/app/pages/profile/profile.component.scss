@@ -1,0 +1,135 @@
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe5cc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.auth-form {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  padding: 3rem;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  border: 2px solid #fed7aa;
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  margin: 0 0 2rem 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #d97706;
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #fed7aa;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background: #fff7ed;
+  border-radius: 10px;
+  border-left: 4px solid #fb923c;
+  transition: all 0.3s ease;
+  animation: fadeInRight 0.5s ease backwards;
+
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  
+  &:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  &:hover {
+    background: #ffedd5;
+    transform: translateX(6px);
+    border-left-width: 6px;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    color: #78350f;
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  span {
+    color: #9a3412;
+    font-size: 1.05rem;
+    font-weight: 500;
+    flex: 1;
+    padding-left: 1rem;
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 1rem;
+  }
+
+  .auth-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+
+    strong {
+      margin-bottom: 0.5rem;
+      min-width: auto;
+    }
+
+    span {
+      padding-left: 0;
+    }
+  }
+}

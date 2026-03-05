@@ -1,0 +1,24 @@
+<div class="auth-page">
+  <div class="auth-form">
+    <h2 class="title">Login</h2>
+    <form (ngSubmit)="submit()">
+      <div class="login-type">
+        <label>
+          <input type="radio" name="type" [(ngModel)]="loginType" value="user" />
+          User
+        </label>
+        <label>
+          <input type="radio" name="type" [(ngModel)]="loginType" value="admin" />
+          Admin
+        </label>
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" [(ngModel)]="email" name="email" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" [(ngModel)]="password" name="password" required />
+      <button type="submit">Log in</button>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <p class="alt">Don't have an account? <a routerLink="/signup">Sign up</a></p>
+    </form>
+  </div>
+</div>

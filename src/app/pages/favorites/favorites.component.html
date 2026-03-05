@@ -1,0 +1,15 @@
+<div class="favorites-page">
+  <h2 class="title">❤ Your Favourites</h2>
+  <div *ngIf="items.length === 0" class="empty">No favourites yet. Add some recipes!</div>
+  <div class="fav-grid">
+    <div *ngFor="let item of items" class="fav-card">
+      <button class="remove" (click)="remove(item.id)" title="Remove">✕</button>
+      <img [src]="item.image" alt="{{ item.name }}" />
+      <h3>{{ item.name }}</h3>
+      <small>{{ item.category }}</small>
+      <button class="open" (click)="open(item)">Open</button>
+    </div>
+  </div>
+</div>
+
+

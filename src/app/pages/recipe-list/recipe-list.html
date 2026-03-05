@@ -1,0 +1,39 @@
+<div class="recipe-container">
+  <h2 class="title">🍳 Recipe Book</h2>
+
+  <!-- Search + Filter + Sort Controls -->
+  <div class="controls">
+    <input
+      type="text"
+      placeholder="🔍 Search recipes..."
+      [(ngModel)]="searchText"
+      class="search-bar"
+    />
+
+    <select [(ngModel)]="selectedCategory" class="filter">
+      <option value="">All Categories</option>
+      <option *ngFor="let cat of categories">{{ cat }}</option>
+    </select>
+
+    <select [(ngModel)]="sortOption" class="sort">
+      <option value="">Sort by</option>
+      <option value="name">Name (A–Z)</option>
+      <option value="category">Category</option>
+    </select>
+  </div>
+
+  <!-- Recipe Cards -->
+  <div class="recipe-grid">
+    <div *ngFor="let recipe of filteredRecipes()" class="recipe-card">
+      <img [src]="recipe.image" alt="{{ recipe.name }}" />
+      <h3>{{ recipe.name }}</h3>
+      <p>{{ recipe.description }}</p>
+      <small>Category: {{ recipe.category }}</small>
+
+      <!-- Updated navigation -->
+      <button class="view-btn" [routerLink]="['/recipe', recipe.id]">
+        View Details
+      </button>
+    </div>
+  </div>
+</div>

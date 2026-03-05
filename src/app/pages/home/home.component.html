@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Delicious Recipes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .home {
+      width: 100%;
+    }
+
+    .banner {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    .banner-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+      max-width: 800px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .banner-text h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      font-weight: 700;
+    }
+
+    .banner-text p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      opacity: 0.95;
+    }
+
+    .explore-btn {
+      background: linear-gradient(135deg, #ff8c00, #ff6b00);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .explore-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 140, 0, 0.6);
+      background: linear-gradient(135deg, #ff6b00, #ff8c00);
+    }
+
+    .explore-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+      color: white;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .stat:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat h2 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .features {
+      padding: 5rem 2rem;
+      background: #f8f9fa;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #333;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #ff8c00;
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .popular-recipes {
+      padding: 5rem 2rem;
+      background: white;
+    }
+
+    .popular-recipes h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #333;
+    }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .recipe-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+    }
+
+    .recipe-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .recipe-content {
+      padding: 1.5rem;
+    }
+
+    .recipe-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .recipe-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .recipe-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .testimonials {
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+      color: white;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .cta-section {
+      padding: 5rem 2rem;
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #ff8c00, #ff6b00);
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 140, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .banner-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .banner-text p {
+        font-size: 1.1rem;
+      }
+
+      .explore-btn {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+
+      .stats {
+        padding: 3rem 1rem;
+        gap: 1.5rem;
+      }
+
+      .stat h2 {
+        font-size: 2.5rem;
+      }
+
+      .stat p {
+        font-size: 1rem;
+      }
+
+      .features h2,
+      .popular-recipes h2,
+      .testimonials h2,
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+
+      .features,
+      .popular-recipes,
+      .testimonials,
+      .cta-section {
+        padding: 3rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .banner {
+        height: 60vh;
+        min-height: 400px;
+      }
+
+      .banner-text h1 {
+        font-size: 2rem;
+      }
+
+      .banner-text p {
+        font-size: 1rem;
+      }
+
+      .stat h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="home">
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=800&fit=crop" alt="Delicious food banner" />
+      <div class="banner-text">
+        <h1>Discover Delicious Recipes</h1>
+        <p>Explore meals, cuisines, and kitchen tips to inspire your cooking journey.</p>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <h2 class="counter" data-target="51000">0</h2>
+        <p>Original Recipes</p>
+      </div>
+      <div class="stat">
+        <h2 class="counter" data-target="7000000">0</h2>
+        <p>Ratings & Reviews</p>
+      </div>
+      <div class="stat">
+        <h2 class="counter" data-target="67000000">0</h2>
+        <p>Home Cooks</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>Why Choose Our Platform?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Easy Search</h3>
+          <p>Find recipes by ingredients, cuisine, or dietary preferences with our advanced search filters.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile Friendly</h3>
+          <p>Access your favorite recipes anywhere, anytime with our responsive mobile design.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Save Favorites</h3>
+          <p>Create collections of your favorite recipes and organize them for easy access.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>Step-by-Step</h3>
+          <p>Clear instructions with photos and videos guide you through every cooking step.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular-recipes">
+      <h2>Popular Recipes This Week</h2>
+      <div class="recipes-grid">
+        <div class="recipe-card" onclick="viewRecipe('pasta')">
+          <img class="recipe-img" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop" alt="Creamy Pasta">
+          <div class="recipe-content">
+            <h3>Creamy Garlic Parmesan Pasta</h3>
+            <p>A rich and indulgent pasta dish with a velvety garlic cream sauce.</p>
+            <div class="recipe-meta">
+              <span>⏱️ 25 min</span>
+              <span>⭐ 4.8</span>
+              <span>👥 4 servings</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card" onclick="viewRecipe('chicken')">
+          <img class="recipe-img" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop" alt="Grilled Chicken">
+          <div class="recipe-content">
+            <h3>Honey Glazed Grilled Chicken</h3>
+            <p>Juicy chicken breasts with a sweet and tangy honey glaze.</p>
+            <div class="recipe-meta">
+              <span>⏱️ 30 min</span>
+              <span>⭐ 4.9</span>
+              <span>👥 6 servings</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card" onclick="viewRecipe('salad')">
+          <img class="recipe-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Fresh Salad">
+          <div class="recipe-content">
+            <h3>Mediterranean Quinoa Salad</h3>
+            <p>A healthy and colorful salad packed with fresh vegetables and protein.</p>
+            <div class="recipe-meta">
+              <span>⏱️ 15 min</span>
+              <span>⭐ 4.7</span>
+              <span>👥 4 servings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <h2>What Our Community Says</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"This platform has completely transformed my cooking! The recipes are easy to follow and always turn out amazing."</p>
+          <p class="testimonial-author">- Sarah M.</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I love how I can filter recipes by dietary restrictions. As someone with allergies, this has been a game-changer!"</p>
+          <p class="testimonial-author">- David L.</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The step-by-step videos are so helpful! I've gone from barely cooking to making restaurant-quality meals."</p>
+          <p class="testimonial-author">- Emily R.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to Start Cooking?</h2>
+      <p>Join millions of home cooks and discover your next favorite recipe today!</p>
+      <button class="cta-btn" onclick="signUp()">Sign Up Free</button>
+    </section>
+  </div>
+
+  <script>
+    function exploreRecipes() {
+      alert('Navigating to recipes page...\n\nIn your Angular app, this will use routerLink="/recipes"');
+    }
+
+    function viewRecipe(recipe) {
+      alert(`Viewing ${recipe} recipe...\n\nIn your Angular app, this would navigate to the recipe detail page.`);
+    }
+
+    function signUp() {
+      alert('Opening sign up form...\n\nIn your Angular app, this would open the registration modal or page.');
+    }
+
+    // Animated counter
+    function animateCounter(element) {
+      const target = parseInt(element.getAttribute('data-target'));
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          if (target >= 1000000) {
+            element.textContent = (current / 1000000).toFixed(0) + 'M+';
+          } else if (target >= 1000) {
+            element.textContent = (current / 1000).toFixed(0) + 'K+';
+          } else {
+            element.textContent = Math.floor(current);
+          }
+          requestAnimationFrame(updateCounter);
+        } else {
+          if (target >= 1000000) {
+            element.textContent = (target / 1000000).toFixed(0) + 'M+';
+          } else if (target >= 1000) {
+            element.textContent = (target / 1000).toFixed(0) + 'K+';
+          } else {
+            element.textContent = target;
+          }
+        }
+      };
+
+      updateCounter();
+    }
+
+    // Intersection Observer for counter animation
+    const observerOptions = {
+      threshold: 0.5
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counters = entry.target.querySelectorAll('.counter');
+          counters.forEach(counter => {
+            if (counter.textContent === '0') {
+              animateCounter(counter);
+            }
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe stats section
+    const statsSection = document.querySelector('.stats');
+    observer.observe(statsSection);
+  </script>
+</body>
+</html>

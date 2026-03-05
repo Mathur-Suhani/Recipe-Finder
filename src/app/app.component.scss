@@ -1,0 +1,21 @@
+h1 {
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Layout for content shifting when the sidebar opens */
+:root {
+  --sidebar-width: 250px;
+}
+
+.main-content {
+  transition: margin-left 0.3s ease;
+  margin-left: 0;
+  padding: 1rem;
+}
+
+.main-content.shifted {
+  margin-left: var(--sidebar-width);
+}

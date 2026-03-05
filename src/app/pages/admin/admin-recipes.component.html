@@ -1,0 +1,81 @@
+<div class="admin-page">
+  <div class="admin-card">
+    <h2 class="title">Manage Recipes</h2>
+    <div class="tabs">
+      <button [class.active]="active==='desserts'" (click)="active='desserts'">Desserts</button>
+      <button [class.active]="active==='meals'" (click)="active='meals'">Meals</button>
+      <button [class.active]="active==='fast-food'" (click)="active='fast-food'">Fast Foods</button>
+    </div>
+    <ng-container *ngFor="let type of ['desserts','meals','fast-food']">
+      <div class="panel" *ngIf="active===type">
+        <div class="actions" style="margin-bottom:12px;">
+          <button type="button" (click)="startCreate(type)">Add</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of lists[type]">
+              <td>{{ r.id }}</td>
+              <td>{{ r.name }}</td>
+              <td>{{ r.category }}</td>
+              <td>
+                <button (click)="edit(r, type)">Edit</button>
+                <button class="danger" (click)="remove(r, type)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+    
+    <!-- Modal for Add/Edit Recipe with full details -->
+    <div class="modal-backdrop" *ngIf="showModal">
+      <div class="modal">
+        <h3 style="margin-top:0;">{{ editing ? 'Edit' : 'Add' }} {{ form.type | titlecase }}</h3>
+        <form (ngSubmit)="save()">
+          <div class="grid3">
+            <input type="text" placeholder="Name" [(ngModel)]="form.name" name="m_name" required />
+            <input type="text" placeholder="Category" [(ngModel)]="form.category" name="m_category" />
+            <input type="number" placeholder="Servings" [(ngModel)]="form.servings" name="m_servings" />
+          </div>
+          <div class="image-upload-section">
+            <label class="upload-label">
+              <input type="file" accept="image/*" (change)="onFileSelect($event)" style="display:none;" />
+              <span class="upload-btn">Choose Image</span>
+            </label>
+            <span *ngIf="selectedFile" class="file-name">{{ selectedFile.name }}</span>
+            <div *ngIf="imagePreview" class="image-preview">
+              <img [src]="imagePreview" alt="Preview" />
+            </div>
+            <div class="image-url-fallback">
+              <small>Or enter image path/URL:</small>
+              <input type="text" placeholder="Image path or URL (if not uploading)" [(ngModel)]="form.image" name="m_image" />
+            </div>
+          </div>
+          <textarea rows="3" placeholder="Description" [(ngModel)]="form.description" name="m_description"></textarea>
+          <textarea rows="4" placeholder="Ingredients (one per line or comma separated)" [(ngModel)]="form.ingredients" name="m_ingredients"></textarea>
+          <textarea rows="6" placeholder="Directions (one step per line)" [(ngModel)]="form.directions" name="m_directions"></textarea>
+          <div class="grid4">
+            <input type="text" placeholder="Prep Time (e.g., 10 mins)" [(ngModel)]="form.prepTime" name="m_prep" />
+            <input type="text" placeholder="Cook Time" [(ngModel)]="form.cookTime" name="m_cook" />
+            <input type="text" placeholder="Additional Time" [(ngModel)]="form.additionalTime" name="m_additional" />
+            <input type="text" placeholder="Total Time" [(ngModel)]="form.totalTime" name="m_total" />
+          </div>
+          <div class="actions" style="margin-top:12px;">
+            <button type="submit" [disabled]="uploading">{{ uploading ? 'Uploading...' : (editing ? 'Update' : 'Create') }}</button>
+            <button type="button" (click)="cancel()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+

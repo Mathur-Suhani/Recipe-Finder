@@ -1,0 +1,6 @@
+<app-header (toggleSidebar)="isSidebarOpen = !isSidebarOpen"></app-header>
+<app-sidebar [isOpen]="isSidebarOpen"></app-sidebar>
+
+<main class="main-content" [class.shifted]="isSidebarOpen">
+	<router-outlet></router-outlet>
+</main>

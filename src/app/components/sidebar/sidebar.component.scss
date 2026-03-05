@@ -1,0 +1,43 @@
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -260px;
+  width: 250px;
+  height: 100%;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe5cc 100%);
+  box-shadow: 2px 0 10px rgba(249, 115, 22, 0.15);
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.sidebar li a {
+  color: #ff8c42;
+  text-decoration: none;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+.sidebar li:hover {
+  background: #fff3ec;
+}
+
+.sidebar li:hover a {
+  color: #ff6b1a;
+}

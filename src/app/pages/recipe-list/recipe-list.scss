@@ -1,0 +1,122 @@
+/* Background gradient */
+body {
+  background: linear-gradient(to bottom right, #fff8f0, #ffe3d8);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.recipe-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  text-align: center;
+  color: #333;
+}
+
+/* Title styling */
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff7043;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(255, 111, 0, 0.2);
+}
+
+/* Control bar */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-bar,
+.filter,
+.sort {
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #ffc7a6;
+  background: #fffaf6;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.search-bar {
+  width: 260px;
+}
+
+.search-bar:focus,
+.filter:focus,
+.sort:focus {
+  border-color: #ff7043;
+  box-shadow: 0 0 6px rgba(255, 112, 67, 0.5);
+}
+
+/* Recipe grid layout */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 10px;
+}
+
+/* Card design */
+.recipe-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(255, 112, 67, 0.2);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 15px;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(255, 112, 67, 0.3);
+}
+
+/* Image */
+.recipe-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Text */
+.recipe-card h3 {
+  color: #ff7043;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+.recipe-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.recipe-card small {
+  color: #777;
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* Button */
+.view-btn {
+  margin-top: 10px;
+  background: linear-gradient(to right, #ff9966, #ff5e62);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.view-btn:hover {
+  background: linear-gradient(to right, #ff5e62, #ff9966);
+  transform: scale(1.05);
+}
